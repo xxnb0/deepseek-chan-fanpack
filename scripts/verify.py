@@ -23,7 +23,8 @@ def verify_pet_manifest(root, known):
         try:
             relative=Path(value)
             path=(parent/relative).resolve()
-            if relative.is_absolute() or urlsplit(value).scheme or not path.is_relative_to(base):
+            # Python 3.13 stopped raising on a symlink loop; a path that is still a link was not resolved.
+            if relative.is_absolute() or urlsplit(value).scheme or path.is_symlink() or not path.is_relative_to(base):
                 raise ValueError
         except (OSError,ValueError,RuntimeError):
             errors.append('Invalid pet path: '+label);return None

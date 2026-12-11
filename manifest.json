@@ -3605,8 +3605,8 @@
     },
     {
       "path": "scripts/verify.py",
-      "bytes": 12848,
-      "sha256": "80320fd8c9d890b66ee5cad7099f03228d4324bf6b4214f1aeeaba7b0089f3ea",
+      "bytes": 12976,
+      "sha256": "27648db4ed41760d1853e88a8d9aa4d802fded5d6fc25414a0fe6bd1911063c9",
       "tier": "core"
     },
     {
